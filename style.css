@@ -1,0 +1,363 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#E4E4E4;
+    color:#111;
+    font-family:'DM Sans',Arial,sans-serif;
+    text-transform:uppercase;
+}
+
+.nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:999;
+    display:flex;
+    align-items:center;
+    padding:22px 40px;
+}
+
+.nav-logo,
+.nav-center,
+.nav-menu,
+.nav-talk{
+    font-size:13px;
+    font-weight:400;
+    letter-spacing:3px;
+    color:#111;
+    text-decoration:none;
+}
+
+.nav-logo{margin-right:140px;}
+.nav-right{
+    display:flex;
+    align-items:center;
+    margin-left:auto;
+}
+.nav-menu{margin-right:300px;}
+.nav-talk:hover{text-decoration:underline;}
+
+.page1{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    background:#EFEFEF;
+    cursor:default;
+}
+
+.page1-title{
+    font-size:9.5vw;
+    font-weight:700;
+    line-height:.9;
+    text-align:center;
+}
+
+.floating-div{
+    position:absolute;
+    width:240px;
+    height:320px;
+    background:#111;
+    overflow:hidden;
+    border-radius:12px;
+    pointer-events:none;
+    transform:translate(15%,15%);
+    transition:opacity .3s ease;
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+.floating-div-vid,
+.project-vid-container video,
+.page6-vid-box video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.page1-bottom{
+    position:absolute;
+    bottom:40px;
+    width:100%;
+    text-align:center;
+    font-size:11px;
+    letter-spacing:2px;
+    color:#666;
+    font-weight:500;
+}
+
+.page2{
+    width:100%;
+    padding:0 20px;
+    background:#EFEFEF;
+}
+
+.page2-videowrap{
+    position:relative;
+    width:100%;
+    padding-top:56%;
+    overflow:hidden;
+    border-radius:24px;
+    background:#000;
+}
+
+.page2-videowrap iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.page3{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:140px 40px;
+    text-align:center;
+    background:#EFEFEF;
+    text-decoration:solid;
+}
+
+.page3-label{
+    margin-bottom:50px;
+    font-size:11px;
+    letter-spacing:3px;
+    color:#060606;
+    font-weight:500;
+}
+
+.page3-text p{
+    font-size:4.5vw;
+    font-weight:650;
+    line-height:1.3;
+}
+
+.hover-word{
+    position:relative;
+    cursor:pointer;
+    color:#070707;
+    text-decoration:underline;
+    text-underline-offset:8px;
+}
+
+.hover-images{
+    position:absolute;
+    top:-50%;
+    left:0;
+    width:200px;
+    height:260px;
+}
+
+.hover-images img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:8px;
+    display:none;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.page4{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#EFEFEF;
+}
+
+.page4-title{
+    margin-top:150px;
+    font-size:11vw;
+    font-weight:800;
+}
+
+.page5{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+    padding:0 40px 80px;
+    background:#EFEFEF;
+}
+
+.project{
+    position:relative;
+    width:100%;
+    height:85vh;
+    overflow:hidden;
+    border-radius:20px;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+.project-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:1;
+    transition:filter .5s ease,transform .5s ease,opacity .5s ease;
+}
+
+.project:hover .project-img{
+    filter:blur(12px);
+    opacity:.6;
+    transform:scale(1.05);
+}
+
+.project-vid-container{
+    position:relative;
+    width:75%;
+    height:50%;
+    border-radius:12px;
+    overflow:hidden;
+    z-index:2;
+    opacity:0;
+    transform:scale(.8);
+    transition:opacity .4s ease,transform .4s cubic-bezier(.25,1,.5,1);
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+
+.project:hover .project-vid-container{
+    opacity:1;
+    transform:scale(1);
+}
+
+.project-vid-container video{
+    display:block;
+}
+
+.project-info{
+    z-index:3;
+    pointer-events:none;
+    bottom:20px;
+}
+
+.page6{
+    min-height:100vh;
+    width:100%;
+    background:#EFEFEF;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    padding:200px 0;
+}
+
+.page6-stack{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:100%;
+}
+
+.page6-row{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.page6-line{
+    font-size:7vw;
+    font-weight:800;
+    line-height:1.1;
+    cursor:pointer;
+    transition:color .3s ease;
+    white-space:nowrap;
+}
+
+.page6-stack:hover .page6-line{
+    color:#ccc;
+}
+
+.page6-row:hover .page6-line{
+    color:#111;
+}
+
+.page6-vid-box{
+    position:absolute;
+    top:50%;
+    right:101%;
+    transform:translateY(-50%);
+    width:350px;
+    height:250px;
+    border-radius:8px;
+    overflow:hidden;
+    background:#000;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease;
+}
+
+.page6-row:hover .page6-vid-box{
+    opacity:1;
+}
+
+.page7{
+    min-height:100vh;
+    background:#EFEFEF;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 60px;
+}
+
+.page7-left{
+    display:flex;
+    align-items:flex-end;
+    gap:20px;
+}
+
+.page7-title{
+    font-size:9vw;
+    line-height:.85;
+    font-weight:900;
+    color:#111;
+}
+
+.page7-img{
+    width:200px;
+    height:140px;
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.page7-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.page7-right{
+    max-width:500px;
+}
+
+.page7-text{
+    font-size:2rem;
+    line-height:1.4;
+    margin-bottom:50px;
+    color:#111;
+    text-transform:none;
+}
+
+.page7-link{
+    text-decoration:none;
+    color:#111;
+    letter-spacing:4px;
+    font-size:14px;
+}
